@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  propertycheck-api:
+    image: propertycheck/compliance-api:1.0.0
+    container_name: propertycheck-api
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      # ── REQUIRED ──────────────────────────────────────────────────────────
+      # Set your API key(s) here. Comma-separate multiple keys.
+      # Anyone calling the API must supply: Authorization: Bearer <key>
+      API_KEYS: "${API_KEYS:?API_KEYS is required. Set it in .env}"
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/health',r=>{process.exit(r.statusCode===200?0:1)}).on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    # Optional: resource limits
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: "0.5"
+    #       memory: "128M"

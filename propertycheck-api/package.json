@@ -1,0 +1,14 @@
+{
+  "name": "propertycheck-api",
+  "version": "1.0.0",
+  "description": "PropertyCheck Compliance Intelligence API",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "start:prod": "NODE_ENV=production node src/server.js",
+    "test": "node test.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {},
+  "license": "UNLICENSED"
+}
